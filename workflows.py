@@ -25,4 +25,20 @@ def peak(samples):
     return max(valid)
 
 def incidents(checks):
-    return checks.count(False)
+    streak = 0
+    count = 0
+    open_incident = False
+
+    for check in checks:
+        if check:
+            streak = 0
+            open_incident = False
+
+        else:
+            streak += 1
+
+            if streak == 2 and not open_incident:
+                count += 1
+                open_incident = True
+
+    return count
